@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Business Website</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    color:#333;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 8%;
+    background:#111827;
+    color:white;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:700;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:25px;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#3b82f6;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:80px 8%;
+    background:white;
+    flex-wrap:wrap;
+}
+
+.video-box{
+    flex:1;
+    min-width:280px;
+    position:relative;
+}
+
+.video-box video,
+.video-box img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    display:block;
+}
+
+/* Hide image initially */
+.video-box img{
+    display:none;
+}
+
+/* Show fallback if video fails */
+.video-box video:empty + img {
+    display:block;
+}
+
+.hero-text{
+    flex:1;
+    padding-left:40px;
+    min-width:280px;
+}
+
+.hero-text h1{
+    font-size:38px;
+    margin-bottom:20px;
+}
+
+.hero-text p{
+    margin-bottom:25px;
+    line-height:1.6;
+    color:#555;
+}
+
+.btn{
+    padding:12px 25px;
+    background:#3b82f6;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#2563eb;
+}
+
+/* PRODUCTS */
+.products{
+    padding:80px 8%;
+    background:#eef2ff;
+    text-align:center;
+}
+
+.products h2{
+    font-size:32px;
+    margin-bottom:50px;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+    gap:30px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.4s;
+    cursor:pointer;
+    position:relative;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    transition:0.4s;
+}
+
+.card:hover img{
+    transform:scale(1.1);
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    font-size:20px;
+}
+
+/* ABOUT */
+.about{
+    padding:80px 8%;
+    background:white;
+    text-align:center;
+}
+
+.about h2{
+    margin-bottom:20px;
+    font-size:30px;
+}
+
+.about p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.7;
+    color:#555;
+}
+
+/* CONTACT */
+.contact{
+    padding:80px 8%;
+    background:#111827;
+    color:white;
+    text-align:center;
+}
+
+.contact h2{
+    margin-bottom:30px;
+    font-size:30px;
+}
+
+.contact form{
+    max-width:500px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+}
+
+.contact input,
+.contact textarea{
+    padding:12px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:6px;
+}
+
+.contact button{
+    background:#3b82f6;
+    border:none;
+    padding:12px;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}
+
+.contact button:hover{
+    background:#2563eb;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:20px;
+    background:#0f172a;
+    color:#ccc;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+    .hero-text{
+        padding-left:0;
+        margin-top:30px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">My logo</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="video-box">
+        <video autoplay muted loop playsinline onerror="this.style.display='none'; document.getElementById('fallback').style.display='block';">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+        </video>
+        <img id="fallback" src="https://via.placeholder.com/600x400/cccccc/000000?text=Business+Fallback" alt="Business Fallback">
+    </div>
+
+    <div class="hero-text">
+        <h1>Build Your Business With Us</h1>
+        <p>We create powerful digital solutions to help your brand grow online and stand out in the market.</p>
+        <button class="btn">Get Started</button>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+    <h2>Expensive Clothing</h2>
+
+    <div class="product-grid">
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/cccccc/000000?text=Tribal+Clothing+1" alt="Expensive Clothing 1">
+            <div class="card-content">
+                <h3>Expensive Clothing 1</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/cccccc/000000?text=Tribal+Clothing+2" alt="Expensive Clothing 2">
+            <div class="card-content">
+                <h3>Expensive Clothing 2</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/400x220/cccccc/000000?text=Tribal+Clothing+3" alt="Expensive Clothing 3">
+            <div class="card-content">
+                <h3>Expensive Clothing 3</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://www.louisvuitton.com">
+            <div class="card-content">
+                <h3>Expensive Clothing 4</h3>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>About Us</h2>
+    <p>
+        We are a professional team dedicated to building modern, high-performance websites
+        and digital solutions. Our mission is to deliver creative, innovative, and scalable
+        services for businesses of all sizes.
+    </p>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+
+    <form onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="4" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<footer>
+    © 2026 BrandName. All Rights Reserved.
+</footer>
+
+<script>
+function sendMessage(e){
+    e.preventDefault();
+    alert("Message sent successfully!");
+}
+</script>
+
+</body>
+</html>
